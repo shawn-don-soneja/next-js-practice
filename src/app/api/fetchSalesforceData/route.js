@@ -13,6 +13,11 @@ export async function GET() {
         const dataUrl = process.env.SF_DATA_URL;
         const trendDataUrl = process.env.SF_TREND_DATA_URL;
 
+        if (!apiUrl || !dataUrl || !trendDataUrl) {
+            console.error('Missing Salesforce environment variables');
+            return NextResponse.json({ error: 'Server configuration error' }, { status: 500 });
+        }
+
         // Get Salesforce Access Token
         const auth = await fetch(apiUrl);
         const authData = await auth.json();
@@ -22,16 +27,14 @@ export async function GET() {
 
         // Handle response errors
         if (!auth.ok) {
-            // Log error details if the response is not successful
             console.error('Error: API call failed');
-            console.error('Status:', res.status);
-            console.error('Status Text:', res.statusText);
+            console.error('Status:', auth.status);
+            console.error('Status Text:', auth.statusText);
 
-            // You can also log the response body if you need to inspect it (useful for debugging)
-            const errorData = await res.json();
+            const errorData = await auth.json();
             console.error('Error Data:', errorData);
 
-            throw new Error(`API call failed with status ${res.status}`);
+            throw new Error(`API call failed with status ${auth.status}`);
         }
         
         // Retrieve Financial Data
