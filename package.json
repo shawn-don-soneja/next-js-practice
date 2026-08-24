@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "vitest",
+    "test:run": "vitest run"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.812.0",
@@ -19,11 +21,17 @@
     "react": "^19.1.0",
     "react-bootstrap": "^2.10.5",
     "react-dom": "^19.1.0",
-    "react-google-charts": "^5.2.1"
+    "react-google-charts": "^5.2.1",
+    "recharts": "^3.8.1"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
     "@types/node": "22.15.18",
+    "@vitejs/plugin-react": "^4.7.0",
     "eslint": "^8",
-    "eslint-config-next": "15.0.3"
+    "eslint-config-next": "15.0.3",
+    "jsdom": "^26.1.0",
+    "vitest": "^3.2.6"
   }
 }
