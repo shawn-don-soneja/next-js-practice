@@ -8,7 +8,7 @@ export default function Home() {
         <h1>Shawn wuz here</h1>
         <ol>
           <li><a href="/macro-dashboard">/macro-dashboard</a></li>
-          <li><a href="/financial-dashboard">/financial-dashboard</a></li>
+          {/* <li><a href="/financial-dashboard">/financial-dashboard</a></li> */}
           <li><a href="/health-tracker">/health-tracker</a></li>
           {/* <li><a href="/fun">/fun</a></li> */}
           {/*
